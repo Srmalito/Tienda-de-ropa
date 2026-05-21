@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Instagram, Twitter, Youtube, Zap } from 'lucide-react';
+import { Globe, Mail, MessageCircle, Zap } from 'lucide-react';
 
 const links = {
   Tienda: [
@@ -41,7 +41,7 @@ export default function Footer() {
               Moda futurista streetwear y luxury. Crea tu estilo único con nuestro outfit builder y descubre las últimas tendencias.
             </p>
             <div className="flex gap-3 mt-6">
-              {[Instagram, Twitter, Youtube].map((Icon, i) => (
+              {[Globe, Mail, MessageCircle].map((Icon, i) => (
                 <button
                   key={i}
                   className="w-10 h-10 glass rounded-xl flex items-center justify-center text-text-secondary hover:text-primary hover:border-primary/30 transition-all duration-200 border border-white/5"
