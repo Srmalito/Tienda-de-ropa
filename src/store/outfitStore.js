@@ -71,16 +71,21 @@ export const useOutfitStore = create(
         set({ currentOutfit: outfit, outfitName: suggestion.name });
       },
 
-      get totalPrice() {
-        return Object.values(get().currentOutfit)
-          .filter(Boolean)
-          .reduce((sum, p) => sum + p.price, 0);
-      },
-
-      get itemCount() {
-        return Object.values(get().currentOutfit).filter(Boolean).length;
-      },
     }),
-    { name: 'luxe-drip-outfit' }
+    {
+      name: 'luxe-drip-outfit',
+      partialize: (state) => ({
+        currentOutfit: state.currentOutfit,
+        savedOutfits: state.savedOutfits,
+        outfitName: state.outfitName,
+      }),
+    }
   )
 );
+
+// Selectors — use these in components for reactivity
+export const selectTotalPrice = (state) =>
+  Object.values(state.currentOutfit).filter(Boolean).reduce((sum, p) => sum + p.price, 0);
+
+export const selectItemCount = (state) =>
+  Object.values(state.currentOutfit).filter(Boolean).length;
